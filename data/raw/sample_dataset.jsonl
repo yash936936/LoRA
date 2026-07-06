@@ -1,0 +1,10 @@
+{"instruction": "What is the capital of France?", "input": "", "output": "The capital of France is Paris."}
+{"instruction": "Translate the following sentence to French.", "input": "Good morning, how are you?", "output": "Bonjour, comment allez-vous?"}
+{"instruction": "Summarize the following text in one sentence.", "input": "The stock market saw significant gains today as investors reacted positively to the latest inflation report, which showed prices rising slower than expected.", "output": "Stocks rose today after an inflation report showed slower-than-expected price increases."}
+{"instruction": "Write a short poem about the ocean.", "input": "", "output": "The ocean whispers, deep and wide,\nA restless soul with endless tide,\nIt holds the sky within its blue,\nAnd secrets that the moon once knew."}
+{"instruction": "Explain what LoRA fine-tuning is in simple terms.", "input": "", "output": "LoRA fine-tuning freezes the original model weights and adds small trainable matrices to a few layers, allowing efficient adaptation to new tasks without retraining the entire model."}
+{"instruction": "Convert the temperature from Celsius to Fahrenheit.", "input": "25 degrees Celsius", "output": "25 degrees Celsius is 77 degrees Fahrenheit."}
+{"instruction": "List three benefits of regular exercise.", "input": "", "output": "1. Improves cardiovascular health.\n2. Boosts mood and reduces stress.\n3. Increases energy levels and stamina."}
+{"instruction": "Correct the grammar in the following sentence.", "input": "She dont like going to the market on Sundays.", "output": "She doesn't like going to the market on Sundays."}
+{"instruction": "What is the boiling point of water at sea level?", "input": "", "output": "The boiling point of water at sea level is 100 degrees Celsius (212 degrees Fahrenheit)."}
+{"instruction": "Generate a catchy slogan for a coffee shop.", "input": "", "output": "\"Wake Up. Sip In. Shine On.\""}

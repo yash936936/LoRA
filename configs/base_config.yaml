@@ -1,0 +1,64 @@
+# =========================================================
+# Base configuration for LoRA fine-tuning pipeline
+# Override any of these values in a model-specific config
+# (e.g. configs/model_llama.yaml) or via --config on CLI.
+# =========================================================
+
+project:
+  name: "lora-finetuning-pipeline"
+  seed: 42
+  output_dir: "checkpoints"
+  log_dir: "logs"
+  run_name: null          # if null, auto-generated as run_<timestamp>
+
+model:
+  base_model_name: "gpt2"          # HF model id or local path
+  use_4bit: false                  # QLoRA 4-bit quantization
+  use_8bit: false                  # 8-bit quantization
+  trust_remote_code: false
+  device_map: "auto"
+
+data:
+  train_file: "data/raw/sample_dataset.jsonl"
+  val_file: null                   # if null, auto-split from train_file
+  val_split_ratio: 0.1
+  prompt_template: "alpaca"        # "alpaca" | "chatml" | "raw"
+  max_seq_length: 512
+  instruction_field: "instruction"
+  input_field: "input"
+  output_field: "output"
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules: ["c_attn"]       # GPT2 default; use q_proj/k_proj/v_proj/o_proj for LLaMA-style models
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  optim: "adamw_torch"
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 50
+  save_strategy: "steps"
+  save_steps: 50
+  save_total_limit: 3
+  fp16: false
+  bf16: false
+  gradient_checkpointing: true
+  report_to: "none"                # "wandb" | "tensorboard" | "none"
+
+inference:
+  max_new_tokens: 200
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
